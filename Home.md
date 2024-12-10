@@ -31,7 +31,7 @@ CLIENT -> Deskthing -> SERVER
 ```
 Let's go over what both of these mean individually:
 
-## The Client
+# The Client
 
 The CLIENT is built using [VITE](https://vite.dev/guide/) and [TAILWIND](https://tailwindcss.com/docs/utility-first) but it doesn't have to be. For the sake of this tutorial, that is what will be assumed you are using. 
 
@@ -56,12 +56,56 @@ This can be received on the server with
 import DeskThing from 'deskthing-server'
 const deskthing = DeskThing.getInstance()
 
-deskthing.on('sampleData', (data) => {
+deskthing.on('sampleType', (data) => {
     console.log(data.payload) // prints 'Hello from the client!'
 })
 ```
 
+This should be enough to get most people started. The rest of the interactions are detailed further in the wiki (pending)
 
+# The Server
 
-## The Server
+The SERVER is built using NODEJS on the backend. It can for all intents and purposes be considered online and able to have full access to the internet. It is also where utility functions are defined such as settings, buttons, keys, and more. 
 
+To send data to the client, you can do:
+```ts
+// server
+import DeskThing from 'deskthing-server'
+const deskthing = DeskThing.getInstance()
+
+deskthing.send({ type: 'samepleType', payload: 'Hello from the server!' })
+```
+
+And to receive the data on the client, you can do
+```ts
+// client
+import DeskThing from 'deskthing-client'
+const deskthing = DeskThing.getInstance()
+
+deskthing.on('sampleType', (data) => {
+    console.log(data.payload) // prints 'Hello from the server!'
+})
+```
+
+There are three primary entrypoints from the server that you need to be able to use. 'start', 'purge', and 'stop'
+These will be called once the server is started, purged, and stopped from DeskThing. 
+
+```ts
+import DeskThing from 'deskthing-server'
+const deskthing = DeskThing.getInstance()
+
+deskthing.on('start', () => {
+    console.log('Sample App has started successfully!')
+})
+
+deskthing.on('stop', () => {
+    console.log('Sample app has stopped successfully')
+})
+
+deskthing.on('purge' () => {
+   console.log('Sample app is cleaned up successfully')
+})
+```
+
+# ⚠️ The WIKI is still in the works and is subject to being updated or changed at any point until DeskThing reached v1.0.0
+Thank you for your understanding ^-^
