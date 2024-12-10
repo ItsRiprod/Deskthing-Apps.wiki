@@ -93,7 +93,7 @@ These will be called once the server is started, purged, and stopped from DeskTh
 ```ts
 import DeskThing from 'deskthing-server'
 const deskthing = DeskThing.getInstance()
-export default deskthing
+export { DeskThing }
 
 deskthing.on('start', () => {
     console.log('Sample App has started successfully!')
