@@ -45,18 +45,16 @@ This means that you will be forced to use DeskThing to send JSON objects back an
 ```ts
 // client
 import DeskThing from 'deskthing-client'
-const deskthing = DeskThing.getInstance()
 
-deskthing.send({ type: 'sampleType', payload: 'Hello from the client!' })
+DeskThing.send({ type: 'sampleType', payload: 'Hello from the client!' })
 ```
 
 This can be received on the server with
 ```ts
 // server
 import DeskThing from 'deskthing-server'
-const deskthing = DeskThing.getInstance()
 
-deskthing.on('sampleType', (data) => {
+DeskThing.on('sampleType', (data) => {
     console.log(data.payload) // prints 'Hello from the client!'
 })
 ```
@@ -67,22 +65,40 @@ This should be enough to get most people started. The rest of the interactions a
 
 The SERVER is built using NODEJS on the backend. It can for all intents and purposes be considered online and able to have full access to the internet. It is also where utility functions are defined such as settings, buttons, keys, and more. 
 
+When setting up your server, it should have the basic structure of:
+```ts
+// server
+import DeskThing from 'deskthing-server'
+export ( DeskThing }
+
+const startup = () => {
+   DeskThing.sendLog('Starting Up')
+}
+
+const stop = () => {
+    DeskThing.sendLog('Stopping app')
+}
+
+// Ideally, all of your code logic is held within the Startup function. Anything outside of this function wont reliably run
+DeskThing.on('start', startup)
+
+DeskThing.on('stop', stop)
+```
+
 To send data to the client, you can do:
 ```ts
 // server
 import DeskThing from 'deskthing-server'
-const deskthing = DeskThing.getInstance()
 
-deskthing.send({ type: 'samepleType', payload: 'Hello from the server!' })
+DeskThing.send({ type: 'samepleType', payload: 'Hello from the server!' })
 ```
 
 And to receive the data on the client, you can do
 ```ts
 // client
 import DeskThing from 'deskthing-client'
-const deskthing = DeskThing.getInstance()
 
-deskthing.on('sampleType', (data) => {
+DeskThing.on('sampleType', (data) => {
     console.log(data.payload) // prints 'Hello from the server!'
 })
 ```
@@ -92,14 +108,13 @@ These will be called once the server is started, purged, and stopped from DeskTh
 
 ```ts
 import DeskThing from 'deskthing-server'
-const deskthing = DeskThing.getInstance()
 export { DeskThing }
 
-deskthing.on('start', () => {
+DeskThing.on('start', () => {
     console.log('Sample App has started successfully!')
 })
 
-deskthing.on('stop', () => {
+DeskThing.on('stop', () => {
     console.log('Sample app has stopped successfully')
 })
 
