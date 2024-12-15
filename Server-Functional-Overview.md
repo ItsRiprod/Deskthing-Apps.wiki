@@ -1,16 +1,6 @@
 # DeskThing Server Functional Overview
 This section provides an overview of the server-side functions of the DeskThing library, detailing each function's purpose, usage, and examples.
 
-## Initialization
-`DeskThing.getInstance()`
-Returns the singleton instance of the DeskThing class. Ensures all interactions with DeskThing are managed through a single instance.
-
-Example:
-```ts
-import DeskThing from 'deskthing-server';
-const deskThing = DeskThing.getInstance();
-```
-
 ## Core Event Handling
 ### on()
 `on(event: IncomingEvent, callback: DeskthingListener): () => void`
@@ -24,7 +14,7 @@ Returns: A function to remove the event listener.
 
 Example:
 ```ts
-const removeListener = deskThing.on('start', () => {
+const removeListener = DeskThing.on('start', () => {
    console.log('App has started.');
 });
 ```
@@ -35,7 +25,7 @@ Removes a previously registered event listener.
 
 Example:
 ```ts
-deskThing.off('start', startCallback);
+DeskThing.off('start', startCallback);
 ```
 
 ### once()
@@ -44,7 +34,7 @@ Registers a one-time listener for an event. The listener is removed automaticall
 
 Example:
 ```ts
-await deskThing.once('data');
+await DeskThing.once('data');
 ```
 
 ## Data Handling
@@ -68,7 +58,7 @@ Fetches data from the server if not already retrieved. Handles caching and queue
 
 Example:
 ```ts
-const data = await deskThing.getData();
+const data = await DeskThing.getData();
 console.log('Fetched data:', data);
 ```
 
@@ -78,7 +68,7 @@ Merges new data with the existing data, updates settings, and sends the data to 
 
 Example:
 ```ts
-deskThing.saveData({
+DeskThing.saveData({
     persistentData: 'this is a very special value'
 });
 ```
@@ -90,7 +80,7 @@ Retrieves the current settings from the server.
 
 Example:
 ```ts
-const settings = await deskThing.getSettings();
+const settings = await DeskThing.getSettings();
 console.log('Current settings:', settings);
 ```
 
@@ -100,7 +90,7 @@ Adds or overwrites settings on the server.
 
 Example:
 ```ts
-deskThing.addSettings({
+DeskThing.addSettings({
    theme: {
      type: 'select',
      label: 'Theme',
@@ -121,7 +111,7 @@ Registers a new action on the server.
 Example:
 ```ts
 // Keep in mind, this may be outdated. Reference SettingsTest for actual implementation.
-deskThing.registerAction('Print Hello', 'printHello', 'Logs Hello to the console');
+DeskThing.registerAction('Print Hello', 'printHello', 'Logs Hello to the console');
 ```
 
 ### removeAction()
@@ -130,7 +120,7 @@ Removes an action from the server.
 
 Example:
 ```ts
-deskThing.removeAction('printHello');
+DeskThing.removeAction('printHello');
 ```
 
 ### registerKey()
@@ -140,7 +130,7 @@ Registers a key with the server for use in mappings.
 Example:
 ```ts
 // This may be outdated. Refer to SettingsTest for actual implementation
-deskThing.registerKey('customKey', 'A custom key', [EventMode.KeyDown], '1.0');
+DeskThing.registerKey('customKey', 'A custom key', [EventMode.KeyDown], '1.0');
 ```
 
 ### removeKey()
@@ -149,7 +139,7 @@ Removes a key from the server.
 
 Example:
 ```ts
-deskThing.removeKey('customKey');
+DeskThing.removeKey('customKey');
 ```
 
 ## Utility Functions
@@ -160,7 +150,7 @@ Sends a log message to the server.
 Example:
 ```ts
 // This will be changed later
-deskThing.sendLog('This is a log message.');
+DeskThing.sendLog('This is a log message.');
 ```
 
 ### sendWarning()
@@ -170,7 +160,7 @@ Sends a warning message to the server.
 Example:
 ```ts
 // This will be changed later
-deskThing.sendWarning('Warning: Check your API keys.');
+DeskThing.sendWarning('Warning: Check your API keys.');
 ```
 
 ### sendError()
@@ -180,7 +170,7 @@ Sends an error message to the server.
 Example:
 ```ts
 // This will be changed later
-deskThing.sendError('An error occurred.');
+DeskThing.sendError('An error occurred.');
 ````
 
 ### sendFatal()
@@ -190,7 +180,7 @@ Sends a fatal error message to the server.
 Example:
 ```ts
 // This will be changed later
-deskThing.sendFatal('Critical failure.');
+DeskThing.sendFatal('Critical failure.');
 ```
 
 ### openURL()
@@ -199,5 +189,5 @@ Requests the server to open a specified URL.
 
 Example:
 ```ts
-deskThing.openUrl('https://example.com/');
+DeskThing.openUrl('https://example.com/');
 ```
