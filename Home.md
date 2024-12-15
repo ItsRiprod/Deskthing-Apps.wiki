@@ -118,7 +118,7 @@ DeskThing.on('stop', () => {
     console.log('Sample app has stopped successfully')
 })
 
-deskthing.on('purge' () => {
+DeskThing.on('purge' () => {
    console.log('Sample app is cleaned up successfully')
 })
 ```
