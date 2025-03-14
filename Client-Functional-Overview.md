@@ -22,14 +22,16 @@ const removeListener = DeskThing.on('music', (data) => {
 ### `off(type: string, callback: EventCallback)`
 Removes a previously registered event listener.
 
-Example: ```ts
+Example:
+```ts
 DeskThing.off('music', musicCallback);
 ```
 
 ### `once(type: string, callback: EventCallback, request?: string): () => void`
 Registers a one-time event listener that is automatically removed after the event triggers.
 
-Example: ```ts
+Example:
+```ts
 DeskThing.once('settings', (data) => {
     console.log('Settings received:', data.payload);
 });
@@ -46,14 +48,16 @@ Parameters:
 `request`: (Optional) Filters responses by request type.
 Returns: The payload of the response or `undefined` if it fails.
 
-Example: ```ts
+Example:
+```ts
 const userProfile = await DeskThing.fetchData('users', { type: 'get', request: 'profile', payload: { userId: '123' }, });
 ```
 
 ### `getMusic(): Promise<SongData | undefined>`
 Fetches music data from the server.
 
-Example: ```ts
+Example:
+```ts
 const musicData = await DeskThing.getMusic();
 if (musicData) console.log('Current song:', musicData.track_name);
 ```
@@ -105,7 +109,8 @@ Sends a message from the client to the server.
 
 Parameters:
 `data`: Contains the `app`, `type`, `request`, and `payload` fields.
-Example: ```ts DeskThing.send({ type: 'customEvent', payload: { foo: 'bar' } }); ```
+Example:
+```ts DeskThing.send({ type: 'customEvent', payload: { foo: 'bar' } }); ```
 
 `getKeyIcon(key: Key): Promise<string | undefined>`
 Fetches the URL for a key's associated icon.
