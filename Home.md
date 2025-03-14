@@ -1,3 +1,4 @@
+*currently updated as of v0.10.3*
 # Welcome to the Apps wiki!
 There isn't a ton here - but it should be enough to get started. The wiki is broken down into two parts: A functional overview and a conceptual overview.
 
