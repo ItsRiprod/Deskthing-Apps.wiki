@@ -1,4 +1,4 @@
-*currently updated as of v0.10.3*
+*currently updated as of v0.11.12*
 # Welcome to the Apps wiki!
 There isn't a ton here - but it should be enough to get started. The wiki is broken down into two parts: A functional overview and a conceptual overview.
 
@@ -45,7 +45,7 @@ etc
 This means that you will be forced to use DeskThing to send JSON objects back and forth with the server to send and receive information. The best way to send data is as follows:
 ```ts
 // client
-import { DeskThing } from 'deskthing-client'
+import { DeskThing } from '@deskthing/client'
 
 DeskThing.send({ type: 'sampleType', payload: 'Hello from the client!' })
 ```
@@ -53,7 +53,7 @@ DeskThing.send({ type: 'sampleType', payload: 'Hello from the client!' })
 This can be received on the server with
 ```ts
 // server
-import { DeskThing } from 'deskthing-server'
+import { DeskThing } from '@deskthing/server'
 
 DeskThing.on('sampleType', (data) => {
     console.log(data.payload) // prints 'Hello from the client!'
@@ -69,8 +69,7 @@ The SERVER is built using NODEJS on the backend. It can for all intents and purp
 When setting up your server, it should have the basic structure of:
 ```ts
 // server
-import { DeskThing } from 'deskthing-server'
-export ( DeskThing }
+import { DeskThing } from '@deskthing/server'
 
 const startup = () => {
    DeskThing.sendLog('Starting Up')
@@ -89,7 +88,7 @@ DeskThing.on('stop', stop)
 To send data to the client, you can do:
 ```ts
 // server
-import { DeskThing } from 'deskthing-server'
+import { DeskThing } from '@deskthing/server'
 
 DeskThing.send({ type: 'samepleType', payload: 'Hello from the server!' })
 ```
@@ -97,7 +96,7 @@ DeskThing.send({ type: 'samepleType', payload: 'Hello from the server!' })
 And to receive the data on the client, you can do
 ```ts
 // client
-import { DeskThing } from 'deskthing-client'
+import { DeskThing } from '@deskthing/client'
 
 DeskThing.on('sampleType', (data) => {
     console.log(data.payload) // prints 'Hello from the server!'
@@ -108,8 +107,7 @@ There are three primary entrypoints from the server that you need to be able to 
 These will be called once the server is started, purged, and stopped from DeskThing. 
 
 ```ts
-import { DeskThing } from 'deskthing-server'
-export { DeskThing }
+import { DeskThing } from '@deskthing/server'
 
 DeskThing.on('start', () => {
     console.log('Sample App has started successfully!')
